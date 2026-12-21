@@ -32,8 +32,8 @@ static int verify_user_pass(const char *password)
 
 int main(void)
 {
-    char username[USERNAME_BUFFER_SIZE];
-    char password[PASSWORD_BUFFER_SIZE];
+    char username[USERNAME_BUFFER_SIZE] = {0};
+    char password[PASSWORD_BUFFER_SIZE] = {0};
     int ret = EXIT_SUCCESS;
 
     puts(LOGIN_BANNER);
