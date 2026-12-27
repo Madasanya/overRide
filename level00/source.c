@@ -1,8 +1,9 @@
 #include <stdio.h>
 #include <stdlib.h>
 
-#define BANNER_LINE "***********************************"
-#define BANNER_TEXT "* \t     -Level00 -\t\t  *"
+#define LEVEL00_BANNER "***********************************\n" \
+                       "* \t     -Level00 -\t\t  *\n" \
+                       "***********************************"
 #define PASSWORD_PROMPT "Password:"
 #define PASSWORD_FORMAT "%d"
 #define PASSWORD 0x149c
@@ -14,9 +15,7 @@ int main(void)
 {
     int input_value;
 
-    puts(BANNER_LINE);
-    puts(BANNER_TEXT);
-    puts(BANNER_LINE);
+    puts(LEVEL00_BANNER);
     printf(PASSWORD_PROMPT);
     scanf(PASSWORD_FORMAT, &input_value);
 

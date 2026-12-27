@@ -13,8 +13,9 @@
     0x00 \
 }
 
-#define LEVEL_BANNER_LINE "***********************************"
-#define LEVEL_BANNER_TEXT "*\t\tlevel03\t\t**"
+#define LEVEL03_BANNER "***********************************\n" \
+                       "*\t\tlevel03\t\t**\n" \
+                       "***********************************"
 #define PASSWORD_PROMPT "Password:"
 #define INVALID_PASSWORD_MESSAGE "\nInvalid Password"
 
@@ -100,9 +101,7 @@ int main(void)
     int password;
 
     srand(random_seed);
-    puts(LEVEL_BANNER_LINE);
-    puts(LEVEL_BANNER_TEXT);
-    puts(LEVEL_BANNER_LINE);
+    puts(LEVEL03_BANNER);
     printf(PASSWORD_PROMPT);
     scanf(INPUT_FORMAT, &password);
     test(password, HARDCODED_PASSWORD);

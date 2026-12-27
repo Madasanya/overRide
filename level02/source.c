@@ -17,10 +17,10 @@
 #define PASSWORD_FILE_READ_ERROR "ERROR: failed to read password file\n"
 #define FAIL_EXIT_STATUS 1
 
-#define SECURE_SYSTEM_BANNER "===== [ Secure Access System v1.0 ] ====="
-#define BANNER_TOP "/***************************************\\"
-#define BANNER_TEXT "| You must login to access this system. |"
-#define BANNER_BOTTOM "\\**************************************/"
+#define SECURE_SYSTEM_BANNER "===== [ Secure Access System v1.0 ] =====\n" \
+                              "/***************************************\\\n" \
+                              "| You must login to access this system. |\n" \
+                              "\\**************************************/"
 #define LOGIN_SEPARATOR "*****************************************"
 #define USERNAME_PROMPT "--[ Username: "
 #define PASSWORD_PROMPT "--[ Password: "
@@ -55,9 +55,6 @@ int main(void)
     fclose(password_file);
 
     puts(SECURE_SYSTEM_BANNER);
-    puts(BANNER_TOP);
-    puts(BANNER_TEXT);
-    puts(BANNER_BOTTOM);
     printf(USERNAME_PROMPT);
     fgets(username, sizeof username, stdin);
     password_length = strcspn(username, NEWLINE);
