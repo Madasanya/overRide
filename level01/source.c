@@ -20,6 +20,8 @@
 #define EXIT_SUCCESS 0
 #define EXIT_FAILURE 1
 
+char a_user_name[USERNAME_BUFFER_SIZE] = {0};
+
 static int verify_user_name(const char *username)
 {
     return strncmp(username, USERNAME, USERNAME_LENGTH) == 0;
@@ -32,16 +34,15 @@ static int verify_user_pass(const char *password)
 
 int main(void)
 {
-    char username[USERNAME_BUFFER_SIZE] = {0};
     char password[PASSWORD_BUFFER_SIZE] = {0};
     int ret = EXIT_SUCCESS;
 
     puts(LOGIN_BANNER);
     printf(USERNAME_PROMPT);
-    fgets(username, sizeof username, stdin);
+    fgets(a_user_name, sizeof a_user_name, stdin);
 
     puts(VERIFY_MESSAGE);
-    if (!verify_user_name(username)) {
+    if (!verify_user_name(a_user_name)) {
         puts(FAIL_MESSAGE_USERNAME);
         ret = EXIT_FAILURE;
     }
