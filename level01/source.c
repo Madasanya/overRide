@@ -8,7 +8,9 @@
 #define PASSWORD_LENGTH (sizeof(PASSWORD) - 1)
 
 #define USERNAME_BUFFER_SIZE 256
-#define PASSWORD_BUFFER_SIZE 64
+#define PASSWORD_BUFFER_SIZE 
+
+#define PASSWORD_READ_SIZE 100
 
 #define LOGIN_BANNER "********* ADMIN LOGIN PROMPT *********"
 #define USERNAME_PROMPT "Enter Username: "
@@ -48,7 +50,7 @@ int main(void)
     }
 
     puts(PASSWORD_PROMPT);
-    fgets(password, sizeof password, stdin);
+    fgets(password, PASSWORD_READ_SIZE, stdin);
 
     if (!verify_user_pass(password)) {
         puts(FAIL_MESSAGE_PASSWORD);
